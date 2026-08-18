@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0",
+  "requestId": "req-001",
+  "decision": "KEEP",
+  "recommendedShape": {
+    "nodeCount": 1,
+    "minCpuCores": 8,
+    "minMemoryGb": 32,
+    "acceleratorType": "NVIDIA_GPU",
+    "acceleratorCount": 1,
+    "minAcceleratorMemoryGb": 24
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "resourceId": "vm-e",
+      "finalScore": 0.782222,
+      "subScores": {
+        "staticSuitability": 0.93,
+        "availability": 0.55,
+        "performance": 1,
+        "costEfficiency": 0.433333,
+        "reliability": null
+      },
+      "reasons": [
+        "P95_LATENCY_WITHIN_SLA",
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "MISSING_DYNAMIC_PROFILE",
+        "STATIC_FALLBACK_USED"
+      ],
+      "confidence": 0.52,
+      "fallbackUsed": true,
+      "dynamicProfile": {
+        "resourceId": "vm-e",
+        "latestObservedAt": "2026-08-14T10:00:00+09:00",
+        "validObservationCount": 1,
+        "excludedStaleCount": 0,
+        "excludedUnusableCount": 0,
+        "cpuUtilization": {},
+        "memoryUtilization": {},
+        "gpuUtilization": {
+          "mean": 0.45,
+          "max": 0.45,
+          "p95": 0.45
+        },
+        "gpuMemoryUtilization": {},
+        "latencyP95Ms": {
+          "mean": 390,
+          "max": 390,
+          "p95": 390
+        },
+        "throughputRps": {},
+        "queueLength": {
+          "mean": 2,
+          "max": 2,
+          "p95": 2
+        },
+        "failureRate": {},
+        "deploymentSuccessRate": {},
+        "saturationRatio": 0,
+        "dataCompleteness": 0.25,
+        "freshness": 1,
+        "sampleAdequacy": 0.4,
+        "totalSampleCount": 40,
+        "confidence": 0.52
+      }
+    },
+    {
+      "rank": 2,
+      "resourceId": "vm-c",
+      "finalScore": 0.77,
+      "subScores": {
+        "staticSuitability": 0.855,
+        "availability": null,
+        "performance": null,
+        "costEfficiency": 0.6,
+        "reliability": null
+      },
+      "reasons": [
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "MISSING_DYNAMIC_PROFILE",
+        "STATIC_FALLBACK_USED"
+      ],
+      "confidence": 0,
+      "fallbackUsed": true
+    },
+    {
+      "rank": 3,
+      "resourceId": "vm-b",
+      "finalScore": 0.752222,
+      "subScores": {
+        "staticSuitability": 0.945,
+        "availability": null,
+        "performance": null,
+        "costEfficiency": 0.366667,
+        "reliability": null
+      },
+      "reasons": [
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "MISSING_DYNAMIC_PROFILE",
+        "STATIC_FALLBACK_USED"
+      ],
+      "confidence": 0,
+      "fallbackUsed": true
+    },
+    {
+      "rank": 4,
+      "resourceId": "vm-d",
+      "finalScore": 0.742222,
+      "subScores": {
+        "staticSuitability": 0.98,
+        "availability": null,
+        "performance": null,
+        "costEfficiency": 0.266667,
+        "reliability": null
+      },
+      "reasons": [
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "MISSING_DYNAMIC_PROFILE",
+        "STATIC_FALLBACK_USED"
+      ],
+      "confidence": 0,
+      "fallbackUsed": true
+    },
+    {
+      "rank": 5,
+      "resourceId": "vm-a",
+      "finalScore": 0.665556,
+      "subScores": {
+        "staticSuitability": 0.965,
+        "availability": null,
+        "performance": null,
+        "costEfficiency": 0.066667,
+        "reliability": null
+      },
+      "reasons": [
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "MISSING_DYNAMIC_PROFILE",
+        "STATIC_FALLBACK_USED"
+      ],
+      "confidence": 0,
+      "fallbackUsed": true
+    }
+  ],
+  "policy": {
+    "name": "BALANCED",
+    "version": "1.0"
+  },
+  "confidence": 0.52,
+  "fallbackUsed": true,
+  "decisionReasons": [
+    "NO_USABLE_DEPLOYMENT_HISTORY"
+  ]
+}

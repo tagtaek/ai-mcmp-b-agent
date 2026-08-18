@@ -1,0 +1,28 @@
+/bin/
+/dist/
+/build/
+/coverage.out
+/coverage*.out
+*.prof
+*.pprof
+*.test
+*.log
+/decision.json
+*.tmp
+
+# Python reference snapshot tooling must not add local runtime state.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local credentials and machine-specific files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

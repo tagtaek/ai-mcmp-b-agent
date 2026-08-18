@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0",
+  "requestId": "req-001",
+  "decision": "KEEP",
+  "recommendedShape": {
+    "nodeCount": 1,
+    "minCpuCores": 8,
+    "minMemoryGb": 32,
+    "acceleratorType": "NVIDIA_GPU",
+    "acceleratorCount": 1,
+    "minAcceleratorMemoryGb": 24
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "resourceId": "vm-a",
+      "finalScore": 0.7895,
+      "subScores": {
+        "staticSuitability": 0.965,
+        "availability": 0.705,
+        "performance": 1,
+        "costEfficiency": 0.066667,
+        "reliability": 0.99
+      },
+      "reasons": [
+        "P95_LATENCY_WITHIN_SLA",
+        "HIGH_DEPLOYMENT_SUCCESS_RATE",
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [],
+      "confidence": 1,
+      "fallbackUsed": false,
+      "dynamicProfile": {
+        "resourceId": "vm-a",
+        "latestObservedAt": "2026-08-14T10:00:00+09:00",
+        "validObservationCount": 1,
+        "excludedStaleCount": 0,
+        "excludedUnusableCount": 0,
+        "cpuUtilization": {
+          "mean": 0.25,
+          "max": 0.25,
+          "p95": 0.25
+        },
+        "memoryUtilization": {
+          "mean": 0.3,
+          "max": 0.3,
+          "p95": 0.3
+        },
+        "gpuUtilization": {
+          "mean": 0.25,
+          "max": 0.25,
+          "p95": 0.25
+        },
+        "gpuMemoryUtilization": {
+          "mean": 0.35,
+          "max": 0.35,
+          "p95": 0.35
+        },
+        "latencyP95Ms": {
+          "mean": 220,
+          "max": 220,
+          "p95": 220
+        },
+        "throughputRps": {
+          "mean": 20,
+          "max": 20,
+          "p95": 20
+        },
+        "queueLength": {
+          "mean": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "failureRate": {
+          "mean": 0.01,
+          "max": 0.01,
+          "p95": 0.01
+        },
+        "deploymentSuccessRate": {
+          "mean": 0.99,
+          "max": 0.99,
+          "p95": 0.99
+        },
+        "saturationRatio": 0,
+        "dataCompleteness": 1,
+        "freshness": 1,
+        "sampleAdequacy": 1,
+        "totalSampleCount": 150,
+        "confidence": 1
+      }
+    },
+    {
+      "rank": 2,
+      "resourceId": "vm-b",
+      "finalScore": 0.7789,
+      "subScores": {
+        "staticSuitability": 0.945,
+        "availability": 0.462,
+        "performance": 1,
+        "costEfficiency": 0.366667,
+        "reliability": 0.98
+      },
+      "reasons": [
+        "P95_LATENCY_WITHIN_SLA",
+        "HIGH_DEPLOYMENT_SUCCESS_RATE",
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [],
+      "confidence": 1,
+      "fallbackUsed": false,
+      "dynamicProfile": {
+        "resourceId": "vm-b",
+        "latestObservedAt": "2026-08-14T10:00:00+09:00",
+        "validObservationCount": 1,
+        "excludedStaleCount": 0,
+        "excludedUnusableCount": 0,
+        "cpuUtilization": {
+          "mean": 0.42,
+          "max": 0.42,
+          "p95": 0.42
+        },
+        "memoryUtilization": {
+          "mean": 0.5,
+          "max": 0.5,
+          "p95": 0.5
+        },
+        "gpuUtilization": {
+          "mean": 0.55,
+          "max": 0.55,
+          "p95": 0.55
+        },
+        "gpuMemoryUtilization": {
+          "mean": 0.6,
+          "max": 0.6,
+          "p95": 0.6
+        },
+        "latencyP95Ms": {
+          "mean": 360,
+          "max": 360,
+          "p95": 360
+        },
+        "throughputRps": {
+          "mean": 14,
+          "max": 14,
+          "p95": 14
+        },
+        "queueLength": {
+          "mean": 2,
+          "max": 2,
+          "p95": 2
+        },
+        "failureRate": {
+          "mean": 0.02,
+          "max": 0.02,
+          "p95": 0.02
+        },
+        "deploymentSuccessRate": {
+          "mean": 0.98,
+          "max": 0.98,
+          "p95": 0.98
+        },
+        "saturationRatio": 0,
+        "dataCompleteness": 1,
+        "freshness": 1,
+        "sampleAdequacy": 1,
+        "totalSampleCount": 150,
+        "confidence": 1
+      }
+    },
+    {
+      "rank": 3,
+      "resourceId": "vm-e",
+      "finalScore": 0.764444,
+      "subScores": {
+        "staticSuitability": 0.93,
+        "availability": null,
+        "performance": null,
+        "costEfficiency": 0.433333,
+        "reliability": null
+      },
+      "reasons": [
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "MISSING_DYNAMIC_PROFILE",
+        "STATIC_FALLBACK_USED"
+      ],
+      "confidence": 0,
+      "fallbackUsed": true
+    },
+    {
+      "rank": 4,
+      "resourceId": "vm-d",
+      "finalScore": 0.7625,
+      "subScores": {
+        "staticSuitability": 0.98,
+        "availability": 0.5575,
+        "performance": 1,
+        "costEfficiency": 0.266667,
+        "reliability": 0.67
+      },
+      "reasons": [
+        "P95_LATENCY_WITHIN_SLA",
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [],
+      "confidence": 1,
+      "fallbackUsed": false,
+      "dynamicProfile": {
+        "resourceId": "vm-d",
+        "latestObservedAt": "2026-08-14T10:00:00+09:00",
+        "validObservationCount": 1,
+        "excludedStaleCount": 0,
+        "excludedUnusableCount": 0,
+        "cpuUtilization": {
+          "mean": 0.35,
+          "max": 0.35,
+          "p95": 0.35
+        },
+        "memoryUtilization": {
+          "mean": 0.4,
+          "max": 0.4,
+          "p95": 0.4
+        },
+        "gpuUtilization": {
+          "mean": 0.45,
+          "max": 0.45,
+          "p95": 0.45
+        },
+        "gpuMemoryUtilization": {
+          "mean": 0.5,
+          "max": 0.5,
+          "p95": 0.5
+        },
+        "latencyP95Ms": {
+          "mean": 330,
+          "max": 330,
+          "p95": 330
+        },
+        "throughputRps": {
+          "mean": 15,
+          "max": 15,
+          "p95": 15
+        },
+        "queueLength": {
+          "mean": 1,
+          "max": 1,
+          "p95": 1
+        },
+        "failureRate": {
+          "mean": 0.3,
+          "max": 0.3,
+          "p95": 0.3
+        },
+        "deploymentSuccessRate": {
+          "mean": 0.65,
+          "max": 0.65,
+          "p95": 0.65
+        },
+        "saturationRatio": 0,
+        "dataCompleteness": 1,
+        "freshness": 1,
+        "sampleAdequacy": 1,
+        "totalSampleCount": 150,
+        "confidence": 1
+      }
+    },
+    {
+      "rank": 5,
+      "resourceId": "vm-c",
+      "finalScore": 0.629571,
+      "subScores": {
+        "staticSuitability": 0.855,
+        "availability": 0.128,
+        "performance": 0.648283,
+        "costEfficiency": 0.6,
+        "reliability": 0.954
+      },
+      "reasons": [
+        "HIGH_DEPLOYMENT_SUCCESS_RATE",
+        "COST_WITHIN_OBJECTIVE",
+        "HARD_CONSTRAINTS_PREVALIDATED_BY_A"
+      ],
+      "warnings": [
+        "LATENCY_SLA_VIOLATION"
+      ],
+      "confidence": 1,
+      "fallbackUsed": false,
+      "dynamicProfile": {
+        "resourceId": "vm-c",
+        "latestObservedAt": "2026-08-14T10:00:00+09:00",
+        "validObservationCount": 1,
+        "excludedStaleCount": 0,
+        "excludedUnusableCount": 0,
+        "cpuUtilization": {
+          "mean": 0.78,
+          "max": 0.78,
+          "p95": 0.78
+        },
+        "memoryUtilization": {
+          "mean": 0.8,
+          "max": 0.8,
+          "p95": 0.8
+        },
+        "gpuUtilization": {
+          "mean": 0.91,
+          "max": 0.91,
+          "p95": 0.91
+        },
+        "gpuMemoryUtilization": {
+          "mean": 0.92,
+          "max": 0.92,
+          "p95": 0.92
+        },
+        "latencyP95Ms": {
+          "mean": 620,
+          "max": 620,
+          "p95": 620
+        },
+        "throughputRps": {
+          "mean": 8,
+          "max": 8,
+          "p95": 8
+        },
+        "queueLength": {
+          "mean": 12,
+          "max": 12,
+          "p95": 12
+        },
+        "failureRate": {
+          "mean": 0.04,
+          "max": 0.04,
+          "p95": 0.04
+        },
+        "deploymentSuccessRate": {
+          "mean": 0.95,
+          "max": 0.95,
+          "p95": 0.95
+        },
+        "saturationRatio": 1,
+        "dataCompleteness": 1,
+        "freshness": 1,
+        "sampleAdequacy": 1,
+        "totalSampleCount": 150,
+        "confidence": 1
+      }
+    }
+  ],
+  "policy": {
+    "name": "BALANCED",
+    "version": "1.0"
+  },
+  "confidence": 1,
+  "fallbackUsed": false,
+  "decisionReasons": [
+    "NO_SCALING_THRESHOLD_MET"
+  ]
+}

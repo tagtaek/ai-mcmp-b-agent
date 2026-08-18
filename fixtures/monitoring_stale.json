@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-08-14T10:00:00+09:00",
+  "windowSeconds": 300,
+  "profiles": [
+    {"resourceId": "vm-b", "gpuUtilization": 0.95, "gpuMemoryUtilization": 0.95, "latencyP95Ms": 700, "queueLength": 15, "sampleCount": 100, "stale": true}
+  ],
+  "history": [
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:45:00+09:00", "gpuUtilization": 0.95, "gpuMemoryUtilization": 0.95, "latencyP95Ms": 700, "queueLength": 15, "sampleCount": 100, "stale": false},
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:50:00+09:00", "gpuUtilization": 0.95, "gpuMemoryUtilization": 0.95, "latencyP95Ms": 700, "queueLength": 15, "sampleCount": 100, "stale": true},
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:55:00+09:00", "gpuUtilization": 0.95, "gpuMemoryUtilization": 0.95, "latencyP95Ms": 700, "queueLength": 15, "sampleCount": 100, "stale": false}
+  ]
+}

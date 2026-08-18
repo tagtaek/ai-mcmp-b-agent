@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-mcmp.example/schemas/monitoring_snapshot.schema.json",
+  "title": "MonitoringSnapshot",
+  "type": "object",
+  "required": ["schemaVersion", "observedAt", "windowSeconds", "profiles"],
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": ["resourceId", "sampleCount", "stale"],
+      "properties": {
+        "resourceId": {"type": "string", "minLength": 1},
+        "cpuUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "memoryUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "gpuUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "gpuMemoryUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "latencyP95Ms": {"type": ["number", "null"], "minimum": 0},
+        "throughputRps": {"type": ["number", "null"], "minimum": 0},
+        "queueLength": {"type": ["integer", "null"], "minimum": 0},
+        "failureRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "deploymentSuccessRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "sampleCount": {"type": "integer", "minimum": 0},
+        "stale": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "required": ["resourceId", "observedAt", "sampleCount", "stale"],
+      "properties": {
+        "resourceId": {"type": "string", "minLength": 1},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "cpuUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "memoryUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "gpuUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "gpuMemoryUtilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "latencyP95Ms": {"type": ["number", "null"], "minimum": 0},
+        "throughputRps": {"type": ["number", "null"], "minimum": 0},
+        "queueLength": {"type": ["integer", "null"], "minimum": 0},
+        "failureRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "deploymentSuccessRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "sampleCount": {"type": "integer", "minimum": 0},
+        "stale": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "windowSeconds": {"type": "integer", "minimum": 1},
+    "profiles": {"type": "array", "items": {"$ref": "#/$defs/profile"}},
+    "history": {"type": ["array", "null"], "items": {"$ref": "#/$defs/observation"}}
+  },
+  "additionalProperties": false
+}

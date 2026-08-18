@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-08-14T10:00:00+09:00",
+  "windowSeconds": 300,
+  "profiles": [
+    {"resourceId": "vm-a", "sampleCount": 1, "stale": false, "unknownMetric": 0.5}
+  ]
+}
+

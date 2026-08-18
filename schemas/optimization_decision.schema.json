@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-mcmp.example/schemas/optimization_decision.schema.json",
+  "title": "OptimizationDecision",
+  "type": "object",
+  "required": ["schemaVersion", "requestId", "decision", "recommendedShape", "ranking", "policy", "confidence", "fallbackUsed", "decisionReasons"],
+  "$defs": {
+    "nullableScore": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "metricStats": {
+      "type": "object",
+      "properties": {
+        "mean": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "minimum": 0},
+        "p95": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "dynamicProfile": {
+      "type": "object",
+      "required": [
+        "resourceId", "validObservationCount", "excludedStaleCount", "excludedUnusableCount",
+        "cpuUtilization", "memoryUtilization", "gpuUtilization", "gpuMemoryUtilization",
+        "latencyP95Ms", "throughputRps", "queueLength", "failureRate", "deploymentSuccessRate",
+        "dataCompleteness", "freshness", "sampleAdequacy", "totalSampleCount", "confidence"
+      ],
+      "properties": {
+        "resourceId": {"type": "string", "minLength": 1},
+        "latestObservedAt": {"type": "string", "format": "date-time"},
+        "validObservationCount": {"type": "integer", "minimum": 0},
+        "excludedStaleCount": {"type": "integer", "minimum": 0},
+        "excludedUnusableCount": {"type": "integer", "minimum": 0},
+        "cpuUtilization": {"$ref": "#/$defs/metricStats"},
+        "memoryUtilization": {"$ref": "#/$defs/metricStats"},
+        "gpuUtilization": {"$ref": "#/$defs/metricStats"},
+        "gpuMemoryUtilization": {"$ref": "#/$defs/metricStats"},
+        "latencyP95Ms": {"$ref": "#/$defs/metricStats"},
+        "throughputRps": {"$ref": "#/$defs/metricStats"},
+        "queueLength": {"$ref": "#/$defs/metricStats"},
+        "failureRate": {"$ref": "#/$defs/metricStats"},
+        "deploymentSuccessRate": {"$ref": "#/$defs/metricStats"},
+        "queueTrendPerWindow": {"type": "number"},
+        "saturationRatio": {"type": "number", "minimum": 0, "maximum": 1},
+        "dataCompleteness": {"type": "number", "minimum": 0, "maximum": 1},
+        "freshness": {"type": "number", "minimum": 0, "maximum": 1},
+        "sampleAdequacy": {"type": "number", "minimum": 0, "maximum": 1},
+        "totalSampleCount": {"type": "integer", "minimum": 0},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "requestId": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["DEPLOY", "KEEP", "SCALE_OUT", "SCALE_IN", "NO_FEASIBLE_CANDIDATE"]},
+    "recommendedShape": {
+      "type": "object",
+      "required": ["nodeCount", "minCpuCores", "minMemoryGb", "acceleratorType", "acceleratorCount", "minAcceleratorMemoryGb"],
+      "properties": {
+        "nodeCount": {"type": "integer", "minimum": 1},
+        "minCpuCores": {"type": "integer", "minimum": 1},
+        "minMemoryGb": {"type": "number", "exclusiveMinimum": 0},
+        "acceleratorType": {"enum": ["NVIDIA_GPU", "NONE"]},
+        "acceleratorCount": {"type": "integer", "minimum": 0},
+        "minAcceleratorMemoryGb": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank", "resourceId", "finalScore", "subScores", "reasons", "warnings", "confidence", "fallbackUsed"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1},
+          "resourceId": {"type": "string", "minLength": 1},
+          "finalScore": {"type": "number", "minimum": 0, "maximum": 1},
+          "subScores": {
+            "type": "object",
+            "required": ["staticSuitability", "availability", "performance", "costEfficiency", "reliability"],
+            "properties": {
+              "staticSuitability": {"$ref": "#/$defs/nullableScore"},
+              "availability": {"$ref": "#/$defs/nullableScore"},
+              "performance": {"$ref": "#/$defs/nullableScore"},
+              "costEfficiency": {"$ref": "#/$defs/nullableScore"},
+              "reliability": {"$ref": "#/$defs/nullableScore"}
+            },
+            "additionalProperties": false
+          },
+          "reasons": {"type": "array", "items": {"type": "string"}},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "fallbackUsed": {"type": "boolean"},
+          "dynamicProfile": {"$ref": "#/$defs/dynamicProfile"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"enum": ["BALANCED", "PERFORMANCE", "COST"]},
+        "version": {"const": "1.0"}
+      },
+      "additionalProperties": false
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "fallbackUsed": {"type": "boolean"},
+    "decisionReasons": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

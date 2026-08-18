@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-mcmp.example/schemas/current_deployment.schema.json",
+  "title": "CurrentDeployment",
+  "type": "object",
+  "required": ["schemaVersion", "deployedResourceId", "replicaCount"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "deployedResourceId": {"type": "string", "minLength": 1},
+    "replicaCount": {"type": "integer", "minimum": 1},
+    "lastScaledAt": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "additionalProperties": false
+}

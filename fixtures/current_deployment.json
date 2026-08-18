@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "deployedResourceId": "vm-b",
+  "replicaCount": 1,
+  "lastScaledAt": "2026-08-14T09:30:00+09:00"
+}
+

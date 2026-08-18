@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-08-14T10:00:00+09:00",
+  "windowSeconds": 300,
+  "profiles": [
+    {"resourceId": "vm-b", "cpuUtilization": 0.15, "memoryUtilization": 0.20, "gpuUtilization": 0.20, "gpuMemoryUtilization": 0.25, "latencyP95Ms": 240, "throughputRps": 11, "queueLength": 0, "failureRate": 0.01, "deploymentSuccessRate": 0.99, "sampleCount": 100, "stale": false}
+  ],
+  "history": [
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:40:00+09:00", "cpuUtilization": 0.18, "memoryUtilization": 0.22, "gpuUtilization": 0.24, "gpuMemoryUtilization": 0.28, "latencyP95Ms": 260, "throughputRps": 11, "queueLength": 1, "failureRate": 0.01, "deploymentSuccessRate": 0.99, "sampleCount": 100, "stale": false},
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:45:00+09:00", "cpuUtilization": 0.17, "memoryUtilization": 0.21, "gpuUtilization": 0.23, "gpuMemoryUtilization": 0.27, "latencyP95Ms": 255, "throughputRps": 11, "queueLength": 0, "failureRate": 0.01, "deploymentSuccessRate": 0.99, "sampleCount": 100, "stale": false},
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:50:00+09:00", "cpuUtilization": 0.16, "memoryUtilization": 0.21, "gpuUtilization": 0.22, "gpuMemoryUtilization": 0.26, "latencyP95Ms": 250, "throughputRps": 11, "queueLength": 0, "failureRate": 0.01, "deploymentSuccessRate": 0.99, "sampleCount": 100, "stale": false},
+    {"resourceId": "vm-b", "observedAt": "2026-08-14T09:55:00+09:00", "cpuUtilization": 0.16, "memoryUtilization": 0.20, "gpuUtilization": 0.21, "gpuMemoryUtilization": 0.25, "latencyP95Ms": 245, "throughputRps": 11, "queueLength": 0, "failureRate": 0.01, "deploymentSuccessRate": 0.99, "sampleCount": 100, "stale": false}
+  ]
+}
+

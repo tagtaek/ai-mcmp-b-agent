@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-08-14T10:00:00+09:00",
+  "windowSeconds": 300,
+  "profiles": [
+    {"resourceId": "vm-e", "gpuUtilization": 0.45, "latencyP95Ms": 390, "queueLength": 2, "sampleCount": 40, "stale": false}
+  ]
+}
+

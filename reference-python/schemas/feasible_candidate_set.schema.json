@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-mcmp.example/schemas/feasible_candidate_set.schema.json",
+  "title": "FeasibleCandidateSet",
+  "type": "object",
+  "required": ["schemaVersion", "requestId", "observedAt", "requirement", "candidates"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "requestId": {"type": "string", "minLength": 1},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "requirement": {
+      "type": "object",
+      "required": ["workloadType", "objective", "hardConstraints", "serviceObjective"],
+      "properties": {
+        "workloadType": {"const": "INFERENCE"},
+        "objective": {"enum": ["BALANCED", "PERFORMANCE", "COST"]},
+        "hardConstraints": {
+          "type": "object",
+          "required": ["minCpuCores", "minMemoryGb", "gpuCount", "minGpuMemoryGb"],
+          "properties": {
+            "minCpuCores": {"type": "integer", "minimum": 1},
+            "minMemoryGb": {"type": "number", "exclusiveMinimum": 0},
+            "gpuCount": {"type": "integer", "minimum": 0},
+            "minGpuMemoryGb": {"type": "number", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "serviceObjective": {
+          "type": "object",
+          "required": ["maxLatencyMs", "minThroughputRps", "maxHourlyCost"],
+          "properties": {
+            "maxLatencyMs": {"type": "number", "exclusiveMinimum": 0},
+            "minThroughputRps": {"type": "number", "exclusiveMinimum": 0},
+            "maxHourlyCost": {"type": "number", "exclusiveMinimum": 0}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["resourceId", "resource", "staticFeatures"],
+        "properties": {
+          "resourceId": {"type": "string", "minLength": 1},
+          "resource": {
+            "type": "object",
+            "required": ["cpuCores", "memoryTotalGb", "gpuModel", "gpuCount", "gpuMemoryTotalGb", "hourlyCost"],
+            "properties": {
+              "cpuCores": {"type": "integer", "minimum": 1},
+              "memoryTotalGb": {"type": "number", "exclusiveMinimum": 0},
+              "gpuModel": {"type": "string"},
+              "gpuCount": {"type": "integer", "minimum": 0},
+              "gpuMemoryTotalGb": {"type": "number", "minimum": 0},
+              "hourlyCost": {"type": "number", "minimum": 0}
+            },
+            "additionalProperties": false
+          },
+          "staticFeatures": {
+            "type": "object",
+            "required": ["cpuHeadroom", "memoryHeadroom", "gpuCompatibility", "overProvisioning"],
+            "properties": {
+              "cpuHeadroom": {"type": "number", "minimum": 0},
+              "memoryHeadroom": {"type": "number", "minimum": 0},
+              "gpuCompatibility": {"type": "number", "minimum": 0, "maximum": 1},
+              "overProvisioning": {"type": "number", "minimum": 0, "maximum": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "excludedResources": {"type": "array"}
+  },
+  "additionalProperties": false
+}
+

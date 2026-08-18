@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-mcmp.example/schemas/optimization_decision.schema.json",
+  "title": "OptimizationDecision",
+  "type": "object",
+  "required": ["schemaVersion", "requestId", "decision", "recommendedShape", "ranking", "policy", "confidence", "decisionReasons"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "requestId": {"type": "string"},
+    "decision": {"enum": ["DEPLOY", "KEEP", "SCALE_OUT", "SCALE_IN", "NO_FEASIBLE_CANDIDATE"]},
+    "recommendedShape": {"type": "object"},
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rank", "resourceId", "finalScore", "subScores", "reasons", "warnings", "confidence"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1},
+          "resourceId": {"type": "string"},
+          "finalScore": {"type": "number", "minimum": 0, "maximum": 1},
+          "subScores": {"type": "object"},
+          "reasons": {"type": "array", "items": {"type": "string"}},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"enum": ["BALANCED", "PERFORMANCE", "COST"]},
+        "version": {"const": "1.0"}
+      },
+      "additionalProperties": false
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "decisionReasons": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
+

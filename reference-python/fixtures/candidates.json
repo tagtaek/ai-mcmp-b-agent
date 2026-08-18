@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "requestId": "req-001",
+  "observedAt": "2026-08-14T10:00:00+09:00",
+  "requirement": {
+    "workloadType": "INFERENCE",
+    "objective": "BALANCED",
+    "hardConstraints": {"minCpuCores": 8, "minMemoryGb": 32, "gpuCount": 1, "minGpuMemoryGb": 24},
+    "serviceObjective": {"maxLatencyMs": 500, "minThroughputRps": 10, "maxHourlyCost": 3.0}
+  },
+  "candidates": [
+    {"resourceId": "vm-a", "resource": {"cpuCores": 32, "memoryTotalGb": 128, "gpuModel": "NVIDIA-L40S", "gpuCount": 1, "gpuMemoryTotalGb": 48, "hourlyCost": 2.8}, "staticFeatures": {"cpuHeadroom": 1.0, "memoryHeadroom": 1.0, "gpuCompatibility": 1.0, "overProvisioning": 0.35}},
+    {"resourceId": "vm-b", "resource": {"cpuCores": 16, "memoryTotalGb": 64, "gpuModel": "NVIDIA-A10", "gpuCount": 1, "gpuMemoryTotalGb": 24, "hourlyCost": 1.9}, "staticFeatures": {"cpuHeadroom": 0.9, "memoryHeadroom": 0.9, "gpuCompatibility": 1.0, "overProvisioning": 0.15}},
+    {"resourceId": "vm-c", "resource": {"cpuCores": 12, "memoryTotalGb": 48, "gpuModel": "NVIDIA-A10", "gpuCount": 1, "gpuMemoryTotalGb": 24, "hourlyCost": 1.2}, "staticFeatures": {"cpuHeadroom": 0.65, "memoryHeadroom": 0.65, "gpuCompatibility": 1.0, "overProvisioning": 0.05}},
+    {"resourceId": "vm-d", "resource": {"cpuCores": 24, "memoryTotalGb": 96, "gpuModel": "NVIDIA-A10", "gpuCount": 1, "gpuMemoryTotalGb": 24, "hourlyCost": 2.2}, "staticFeatures": {"cpuHeadroom": 1.0, "memoryHeadroom": 1.0, "gpuCompatibility": 1.0, "overProvisioning": 0.2}},
+    {"resourceId": "vm-e", "resource": {"cpuCores": 16, "memoryTotalGb": 64, "gpuModel": "NVIDIA-A10", "gpuCount": 1, "gpuMemoryTotalGb": 24, "hourlyCost": 1.7}, "staticFeatures": {"cpuHeadroom": 0.85, "memoryHeadroom": 0.85, "gpuCompatibility": 1.0, "overProvisioning": 0.1}}
+  ],
+  "excludedResources": []
+}
+

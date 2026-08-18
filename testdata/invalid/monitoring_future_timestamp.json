@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "observedAt": "2026-08-14T10:00:00+09:00",
+  "windowSeconds": 300,
+  "profiles": [],
+  "history": [
+    {"resourceId": "vm-a", "observedAt": "2026-08-14T10:05:00+09:00", "gpuUtilization": 0.5, "sampleCount": 10, "stale": false}
+  ]
+}
+
