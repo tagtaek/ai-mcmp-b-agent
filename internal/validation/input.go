@@ -123,6 +123,9 @@ func Monitoring(input domain.MonitoringSnapshot) error {
 	if *input.WindowSeconds < 1 {
 		return domain.NewValidationError("windowSeconds", "must be at least 1")
 	}
+	if *input.WindowSeconds > domain.MaxMonitoringWindowSeconds {
+		return domain.NewValidationError("windowSeconds", "must be at most %d", domain.MaxMonitoringWindowSeconds)
+	}
 	if input.Profiles == nil {
 		return domain.NewValidationError("profiles", "is required and must be an array")
 	}
@@ -171,6 +174,9 @@ func monitoringProfile(path string, value domain.MonitoringProfile) error {
 	}
 	if *value.SampleCount < 0 {
 		return domain.NewValidationError(path+".sampleCount", "must be at least 0")
+	}
+	if *value.SampleCount > domain.MaxMonitoringSampleCount {
+		return domain.NewValidationError(path+".sampleCount", "must be at most %d", domain.MaxMonitoringSampleCount)
 	}
 	if value.Stale == nil {
 		return domain.NewValidationError(path+".stale", "is required")

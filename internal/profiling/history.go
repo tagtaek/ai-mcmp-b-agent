@@ -38,15 +38,16 @@ func UsableTimeline(snapshot domain.MonitoringSnapshot, resourceID string) []Tim
 	all := Timelines(snapshot)[resourceID]
 	result := make([]TimedProfile, 0, len(all))
 	for _, observation := range all {
-		if observation.Profile.Stale != nil && *observation.Profile.Stale {
-			continue
-		}
-		if !hasAnyMetric(observation.Profile) {
+		if !IsUsableProfile(observation.Profile) {
 			continue
 		}
 		result = append(result, observation)
 	}
 	return result
+}
+
+func IsUsableProfile(profile domain.MonitoringProfile) bool {
+	return profile.Stale != nil && !*profile.Stale && hasAnyMetric(profile)
 }
 
 func hasAnyMetric(profile domain.MonitoringProfile) bool {

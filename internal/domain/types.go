@@ -8,6 +8,11 @@ const (
 	ObjectiveBalanced    = "BALANCED"
 	ObjectivePerformance = "PERFORMANCE"
 	ObjectiveCost        = "COST"
+
+	// These are operational guardrails for one monitoring observation, not
+	// workload-model limits. They keep time conversion and aggregation bounded.
+	MaxMonitoringWindowSeconds = 86_400
+	MaxMonitoringSampleCount   = 10_000_000
 )
 
 const (

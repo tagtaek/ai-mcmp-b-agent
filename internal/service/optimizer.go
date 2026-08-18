@@ -45,7 +45,10 @@ func Optimize(
 		}, nil
 	}
 
-	profiles := profiling.BuildAll(monitoring, candidates.Requirement.ServiceObjective, config)
+	profiles, err := profiling.BuildAll(monitoring, candidates.Requirement.ServiceObjective, config)
+	if err != nil {
+		return domain.OptimizationDecision{}, fmt.Errorf("build dynamic profiles: %w", err)
+	}
 	ranking := make([]domain.RankingItem, 0, len(candidates.Candidates))
 	for _, candidate := range candidates.Candidates {
 		var profile *domain.DynamicProfile

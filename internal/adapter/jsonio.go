@@ -1,6 +1,7 @@
 package adapter
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -9,7 +10,11 @@ import (
 
 func DecodeStrict[T any](reader io.Reader) (T, error) {
 	var value T
-	decoder := json.NewDecoder(reader)
+	data, err := io.ReadAll(reader)
+	if err != nil {
+		return value, fmt.Errorf("read JSON: %w", err)
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&value); err != nil {
 		return value, fmt.Errorf("decode JSON: %w", err)
@@ -21,6 +26,9 @@ func DecodeStrict[T any](reader io.Reader) (T, error) {
 			return value, fmt.Errorf("decode JSON: multiple top-level values are not allowed")
 		}
 		return value, fmt.Errorf("decode trailing JSON: %w", err)
+	}
+	if err := validateExactFieldNames(data, value); err != nil {
+		return value, fmt.Errorf("decode JSON: %w", err)
 	}
 	return value, nil
 }

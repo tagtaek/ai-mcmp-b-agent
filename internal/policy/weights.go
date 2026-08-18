@@ -83,10 +83,13 @@ func (c Config) Validate() error {
 	if c.Cooldown < 0 {
 		return fmt.Errorf("cooldown cannot be negative")
 	}
-	if c.ContinuityMinRatio <= 0 || c.ContinuityMinRatio > c.ContinuityMaxRatio {
+	if math.IsNaN(c.ContinuityMinRatio) || math.IsInf(c.ContinuityMinRatio, 0) ||
+		math.IsNaN(c.ContinuityMaxRatio) || math.IsInf(c.ContinuityMaxRatio, 0) ||
+		c.ContinuityMinRatio <= 0 || c.ContinuityMinRatio > c.ContinuityMaxRatio {
 		return fmt.Errorf("continuity ratios must satisfy 0 < min <= max")
 	}
-	if c.FreshnessWindowCount <= 0 || c.MinSampleCount <= 0 {
+	if math.IsNaN(c.FreshnessWindowCount) || math.IsInf(c.FreshnessWindowCount, 0) ||
+		c.FreshnessWindowCount <= 0 || c.MinSampleCount <= 0 {
 		return fmt.Errorf("freshness windows and minimum sample count must be positive")
 	}
 	return nil

@@ -76,6 +76,62 @@ func TestCurrentDeploymentValidationRejectsFutureScalingTimestamp(t *testing.T) 
 	}
 }
 
+func TestMonitoringValidationEnforcesNumericGuardrails(t *testing.T) {
+	base := loadFixture[domain.MonitoringSnapshot](t, "../../fixtures/monitoring_normal.json")
+	tests := []struct {
+		name    string
+		mutate  func(*domain.MonitoringSnapshot)
+		wantErr bool
+	}{
+		{
+			"maximum window accepted",
+			func(value *domain.MonitoringSnapshot) {
+				maximum := domain.MaxMonitoringWindowSeconds
+				value.WindowSeconds = &maximum
+			},
+			false,
+		},
+		{
+			"window above maximum rejected",
+			func(value *domain.MonitoringSnapshot) {
+				above := domain.MaxMonitoringWindowSeconds + 1
+				value.WindowSeconds = &above
+			},
+			true,
+		},
+		{
+			"maximum sample count accepted",
+			func(value *domain.MonitoringSnapshot) {
+				maximum := domain.MaxMonitoringSampleCount
+				value.Profiles[0].SampleCount = &maximum
+			},
+			false,
+		},
+		{
+			"sample count above maximum rejected",
+			func(value *domain.MonitoringSnapshot) {
+				above := domain.MaxMonitoringSampleCount + 1
+				value.Profiles[0].SampleCount = &above
+			},
+			true,
+		},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			value := base
+			value.Profiles = append([]domain.MonitoringProfile(nil), base.Profiles...)
+			test.mutate(&value)
+			err := Monitoring(value)
+			if test.wantErr && err == nil {
+				t.Fatal("Monitoring() accepted a value above its numeric guardrail")
+			}
+			if !test.wantErr && err != nil {
+				t.Fatalf("Monitoring() error = %v", err)
+			}
+		})
+	}
+}
+
 func loadFixture[T any](t *testing.T, path string) T {
 	t.Helper()
 	value, err := adapter.DecodeFile[T](path)

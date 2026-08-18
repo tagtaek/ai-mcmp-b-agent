@@ -19,7 +19,7 @@
         "queueLength": {"type": ["integer", "null"], "minimum": 0},
         "failureRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
         "deploymentSuccessRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "sampleCount": {"type": "integer", "minimum": 0},
+        "sampleCount": {"type": "integer", "minimum": 0, "maximum": 10000000},
         "stale": {"type": "boolean"}
       },
       "additionalProperties": false
@@ -39,7 +39,7 @@
         "queueLength": {"type": ["integer", "null"], "minimum": 0},
         "failureRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
         "deploymentSuccessRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "sampleCount": {"type": "integer", "minimum": 0},
+        "sampleCount": {"type": "integer", "minimum": 0, "maximum": 10000000},
         "stale": {"type": "boolean"}
       },
       "additionalProperties": false
@@ -48,7 +48,7 @@
   "properties": {
     "schemaVersion": {"const": "1.0"},
     "observedAt": {"type": "string", "format": "date-time"},
-    "windowSeconds": {"type": "integer", "minimum": 1},
+    "windowSeconds": {"type": "integer", "minimum": 1, "maximum": 86400},
     "profiles": {"type": "array", "items": {"$ref": "#/$defs/profile"}},
     "history": {"type": ["array", "null"], "items": {"$ref": "#/$defs/observation"}}
   },

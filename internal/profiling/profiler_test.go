@@ -1,6 +1,7 @@
 package profiling
 
 import (
+	"encoding/json"
 	"math"
 	"testing"
 	"time"
@@ -26,7 +27,10 @@ func TestDynamicProfilerSortsHistoryExcludesStaleAndBuildsStatistics(t *testing.
 	}
 	objective := domain.ServiceObjective{MaxLatencyMS: &maxLatency, MinThroughputRPS: &minThroughput, MaxHourlyCost: &maxCost}
 
-	profiles := BuildAll(snapshot, objective, policy.DefaultConfig())
+	profiles, err := BuildAll(snapshot, objective, policy.DefaultConfig())
+	if err != nil {
+		t.Fatalf("BuildAll() error = %v", err)
+	}
 	got := profiles["vm-a"]
 	if got.ValidObservationCount != 3 || got.ExcludedStaleCount != 1 {
 		t.Fatalf("observation counts = valid %d stale %d, want 3 and 1", got.ValidObservationCount, got.ExcludedStaleCount)
@@ -61,6 +65,70 @@ func TestTimelinesSortEachResourceByTimestamp(t *testing.T) {
 		if !timeline[index-1].ObservedAt.Before(timeline[index].ObservedAt) {
 			t.Fatalf("timeline is not strictly ascending at index %d", index)
 		}
+	}
+}
+
+func TestFloatStatsKeepsLargeFiniteMeansFinite(t *testing.T) {
+	stats, err := floatStats([]float64{1e308, 1e308})
+	if err != nil {
+		t.Fatalf("floatStats() error = %v", err)
+	}
+	if stats.Mean == nil || math.IsNaN(*stats.Mean) || math.IsInf(*stats.Mean, 0) || *stats.Mean != 1e308 {
+		t.Fatalf("mean = %v, want finite 1e308", stats.Mean)
+	}
+	if rounded := round6(*stats.Mean); math.IsNaN(rounded) || math.IsInf(rounded, 0) {
+		t.Fatalf("round6() = %v, want finite", rounded)
+	}
+}
+
+func TestFloatStatsRejectsNonFiniteInputs(t *testing.T) {
+	tests := []struct {
+		name  string
+		value float64
+	}{
+		{"positive infinity", math.Inf(1)},
+		{"negative infinity", math.Inf(-1)},
+		{"NaN", math.NaN()},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			if _, err := floatStats([]float64{test.value}); err == nil {
+				t.Fatalf("floatStats(%v) accepted a non-finite input", test.value)
+			}
+		})
+	}
+}
+
+func TestDynamicProfilerEncodesLargeFiniteAggregatesWithoutOverflow(t *testing.T) {
+	base := mustTime(t, "2026-08-14T10:00:00Z")
+	window := 300
+	current := profile("vm-a", 0.5, 1, 10, false)
+	history := profile("vm-a", 0.5, 1, 10, false)
+	large := 1e308
+	current.ThroughputRPS = &large
+	history.ThroughputRPS = &large
+	maxLatency, minThroughput, maxCost := 500.0, 10.0, 3.0
+	snapshot := domain.MonitoringSnapshot{
+		SchemaVersion: domain.SchemaVersion1,
+		ObservedAt:    base,
+		WindowSeconds: &window,
+		Profiles:      []domain.MonitoringProfile{current},
+		History: []domain.MonitoringObservation{{
+			MonitoringProfile: history,
+			ObservedAt:        base.Add(-5 * time.Minute),
+		}},
+	}
+	objective := domain.ServiceObjective{MaxLatencyMS: &maxLatency, MinThroughputRPS: &minThroughput, MaxHourlyCost: &maxCost}
+	profiles, err := BuildAll(snapshot, objective, policy.DefaultConfig())
+	if err != nil {
+		t.Fatalf("BuildAll() error = %v", err)
+	}
+	output := RoundedForOutput(profiles["vm-a"])
+	if _, err := json.Marshal(output); err != nil {
+		t.Fatalf("json.Marshal() error = %v", err)
+	}
+	if output.ThroughputRPS.Mean == nil || math.IsInf(*output.ThroughputRPS.Mean, 0) {
+		t.Fatalf("throughput mean = %v", output.ThroughputRPS.Mean)
 	}
 }
 

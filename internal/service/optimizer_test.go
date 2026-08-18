@@ -104,8 +104,31 @@ func TestScalingUsesOnlyCurrentlyDeployedResourceHistory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Optimize() error = %v", err)
 	}
-	if result.Decision != domain.DecisionKeep || result.DecisionReasons[0] != "NO_USABLE_DEPLOYMENT_HISTORY" {
-		t.Fatalf("decision/reason = %s/%v, want KEEP/no deployed history", result.Decision, result.DecisionReasons)
+	if result.Decision != domain.DecisionKeep || result.DecisionReasons[0] != "MISSING_CURRENT_DEPLOYMENT_PROFILE" {
+		t.Fatalf("decision/reason = %s/%v, want KEEP/missing current deployment profile", result.Decision, result.DecisionReasons)
+	}
+}
+
+func TestMissingCurrentDeploymentProfileKeepsButStillRanksCandidates(t *testing.T) {
+	candidates := fixture[domain.FeasibleCandidateSet](t, "../../fixtures/candidates.json")
+	monitoring := fixture[domain.MonitoringSnapshot](t, "../../fixtures/monitoring_overloaded.json")
+	current := fixture[domain.CurrentDeployment](t, "../../fixtures/current_deployment.json")
+	monitoring.Profiles = slices.DeleteFunc(monitoring.Profiles, func(profile domain.MonitoringProfile) bool {
+		return profile.ResourceID == current.DeployedResourceID
+	})
+	overloaded := monitoring.History[0]
+	overloaded.ObservedAt = monitoring.ObservedAt.Add(-15 * time.Minute)
+	monitoring.History = append([]domain.MonitoringObservation{overloaded}, monitoring.History...)
+
+	result, err := Optimize(candidates, monitoring, &current, policy.DefaultConfig())
+	if err != nil {
+		t.Fatalf("Optimize() error = %v", err)
+	}
+	if result.Decision != domain.DecisionKeep || result.DecisionReasons[0] != "MISSING_CURRENT_DEPLOYMENT_PROFILE" {
+		t.Fatalf("decision/reasons = %s/%v", result.Decision, result.DecisionReasons)
+	}
+	if len(result.Ranking) != len(candidates.Candidates) || result.Ranking[0].ResourceID == "" {
+		t.Fatalf("ranking was not completed: %#v", result.Ranking)
 	}
 }
 

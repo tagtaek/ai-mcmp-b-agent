@@ -92,6 +92,25 @@ func TestOutputSchemaSpecifiesShapeAndSubScoreFields(t *testing.T) {
 	}
 }
 
+func TestMonitoringSchemaNumericGuardrailsMatchGoConstants(t *testing.T) {
+	document := loadSchema(t, "../../schemas/monitoring_snapshot.schema.json")
+	properties := object(t, document["properties"])
+	window := object(t, properties["windowSeconds"])
+	if window["maximum"] != float64(domain.MaxMonitoringWindowSeconds) {
+		t.Fatalf("windowSeconds maximum = %#v, want %d", window["maximum"], domain.MaxMonitoringWindowSeconds)
+	}
+
+	definitions := object(t, document["$defs"])
+	for _, definitionName := range []string{"profile", "observation"} {
+		definition := object(t, definitions[definitionName])
+		definitionProperties := object(t, definition["properties"])
+		sampleCount := object(t, definitionProperties["sampleCount"])
+		if sampleCount["maximum"] != float64(domain.MaxMonitoringSampleCount) {
+			t.Fatalf("%s sampleCount maximum = %#v, want %d", definitionName, sampleCount["maximum"], domain.MaxMonitoringSampleCount)
+		}
+	}
+}
+
 func loadSchema(t *testing.T, path string) map[string]any {
 	t.Helper()
 	data, err := os.ReadFile(path)

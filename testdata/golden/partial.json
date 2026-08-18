@@ -164,6 +164,6 @@
   "confidence": 0.52,
   "fallbackUsed": true,
   "decisionReasons": [
-    "NO_USABLE_DEPLOYMENT_HISTORY"
+    "MISSING_CURRENT_DEPLOYMENT_PROFILE"
   ]
 }
