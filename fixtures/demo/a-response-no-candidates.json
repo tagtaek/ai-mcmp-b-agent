@@ -1,0 +1,924 @@
+{
+  "profile_id": "profile-no-candidates",
+  "provider": "aws",
+  "region": "us-east-1",
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "SLO targets are treated as soft (not a hard filter) in Stage 1; they are reported but not enforced"
+    ],
+    "footprint": {
+      "model_id": "qwen2.5-7b-instruct",
+      "params_b": 7,
+      "precision": "FP16",
+      "bytes_per_param": 2,
+      "weights_gib": 13.04,
+      "kv_cache_gib": 2.8,
+      "total_gpu_mem_gib": 19.01,
+      "per_device_gpu_mem_gib": 19.01,
+      "required_gpu_count": 1,
+      "tensor_parallel_size": 1,
+      "cpu_cores": 7,
+      "ram_gib": 26.1,
+      "notes": []
+    },
+    "cost_cap_in_catalog_currency": 2.2222
+  },
+  "candidates": [],
+  "excluded": [
+    {
+      "spec_id": "aws+us-east-1+g4ad.16xlarge",
+      "csp_spec_name": "g4ad.16xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "per-device GPU memory 8 GiB < required 24 GiB",
+        "cost $5.744/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4ad.2xlarge",
+      "csp_spec_name": "g4ad.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "per-device GPU memory 8 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4ad.4xlarge",
+      "csp_spec_name": "g4ad.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 8 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4ad.8xlarge",
+      "csp_spec_name": "g4ad.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "per-device GPU memory 8 GiB < required 24 GiB",
+        "cost $2.872/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4ad.xlarge",
+      "csp_spec_name": "g4ad.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999",
+        "memory 16 GiB < required 32 GiB",
+        "per-device GPU memory 8 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.12xlarge",
+      "csp_spec_name": "g4dn.12xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 48 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $6.312/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.16xlarge",
+      "csp_spec_name": "g4dn.16xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $8.416/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.2xlarge",
+      "csp_spec_name": "g4dn.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.4xlarge",
+      "csp_spec_name": "g4dn.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.8xlarge",
+      "csp_spec_name": "g4dn.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $4.208/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.metal",
+      "csp_spec_name": "g4dn.metal",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $16.832/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g4dn.xlarge",
+      "csp_spec_name": "g4dn.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999",
+        "memory 16 GiB < required 32 GiB",
+        "per-device GPU memory 16 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.12xlarge",
+      "csp_spec_name": "g5.12xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 48 < required 999999",
+        "per-device GPU memory 22.35 GiB < required 24 GiB",
+        "cost $14.65/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.16xlarge",
+      "csp_spec_name": "g5.16xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $19.533/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.24xlarge",
+      "csp_spec_name": "g5.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "per-device GPU memory 22.35 GiB < required 24 GiB",
+        "cost $29.3/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.2xlarge",
+      "csp_spec_name": "g5.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $2.442/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.48xlarge",
+      "csp_spec_name": "g5.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "per-device GPU memory 22.35 GiB < required 24 GiB",
+        "cost $58.6/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.4xlarge",
+      "csp_spec_name": "g5.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $4.883/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.8xlarge",
+      "csp_spec_name": "g5.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $9.767/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5.xlarge",
+      "csp_spec_name": "g5.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999",
+        "memory 16 GiB < required 32 GiB",
+        "per-device GPU memory 22.4 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5g.16xlarge",
+      "csp_spec_name": "g5g.16xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $12.56/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5g.2xlarge",
+      "csp_spec_name": "g5g.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "memory 16 GiB < required 32 GiB",
+        "per-device GPU memory 16 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5g.4xlarge",
+      "csp_spec_name": "g5g.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $3.14/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5g.8xlarge",
+      "csp_spec_name": "g5g.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $6.28/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5g.metal",
+      "csp_spec_name": "g5g.metal",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "per-device GPU memory 16 GiB < required 24 GiB",
+        "cost $12.56/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g5g.xlarge",
+      "csp_spec_name": "g5g.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999",
+        "memory 8 GiB < required 32 GiB",
+        "per-device GPU memory 16 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.12xlarge",
+      "csp_spec_name": "g6.12xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 48 < required 999999",
+        "per-device GPU memory 22.35 GiB < required 24 GiB",
+        "cost $10.186/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.16xlarge",
+      "csp_spec_name": "g6.16xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $13.582/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.24xlarge",
+      "csp_spec_name": "g6.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "per-device GPU memory 22.35 GiB < required 24 GiB",
+        "cost $20.373/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.2xlarge",
+      "csp_spec_name": "g6.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.48xlarge",
+      "csp_spec_name": "g6.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "per-device GPU memory 22.35 GiB < required 24 GiB",
+        "cost $40.746/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.4xlarge",
+      "csp_spec_name": "g6.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $3.395/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.8xlarge",
+      "csp_spec_name": "g6.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB",
+        "cost $6.791/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6.xlarge",
+      "csp_spec_name": "g6.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999",
+        "memory 16 GiB < required 32 GiB",
+        "per-device GPU memory 22.4 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.12xlarge",
+      "csp_spec_name": "g6e.12xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 48 < required 999999",
+        "cost $14.43/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.16xlarge",
+      "csp_spec_name": "g6e.16xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 64 < required 999999",
+        "cost $19.24/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.24xlarge",
+      "csp_spec_name": "g6e.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "cost $28.86/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.2xlarge",
+      "csp_spec_name": "g6e.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "cost $2.405/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.48xlarge",
+      "csp_spec_name": "g6e.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $57.72/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.4xlarge",
+      "csp_spec_name": "g6e.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "cost $4.81/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.8xlarge",
+      "csp_spec_name": "g6e.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "cost $9.62/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6e.xlarge",
+      "csp_spec_name": "g6e.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6f.2xlarge",
+      "csp_spec_name": "g6f.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "per-device GPU memory 5.6 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6f.4xlarge",
+      "csp_spec_name": "g6f.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 11.2 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6f.large",
+      "csp_spec_name": "g6f.large",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 2 < required 999999",
+        "memory 8 GiB < required 32 GiB",
+        "per-device GPU memory 2.8 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g6f.xlarge",
+      "csp_spec_name": "g6f.xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "memory_mib_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 4 < required 999999",
+        "memory 16 GiB < required 32 GiB",
+        "per-device GPU memory 2.8 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7.12xlarge",
+      "csp_spec_name": "g7.12xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 48 < required 999999",
+        "cost $13.29/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7.24xlarge",
+      "csp_spec_name": "g7.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "cost $26.58/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7.2xlarge",
+      "csp_spec_name": "g7.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7.48xlarge",
+      "csp_spec_name": "g7.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $53.16/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7.4xlarge",
+      "csp_spec_name": "g7.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "cost $4.43/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7.8xlarge",
+      "csp_spec_name": "g7.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "cost $8.86/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7e.12xlarge",
+      "csp_spec_name": "g7e.12xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 48 < required 999999",
+        "cost $26.58/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7e.24xlarge",
+      "csp_spec_name": "g7e.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "cost $53.16/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7e.2xlarge",
+      "csp_spec_name": "g7e.2xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 8 < required 999999",
+        "cost $4.43/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7e.48xlarge",
+      "csp_spec_name": "g7e.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $106.32/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7e.4xlarge",
+      "csp_spec_name": "g7e.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "cost $8.86/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+g7e.8xlarge",
+      "csp_spec_name": "g7e.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "cost $17.72/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+gr6.4xlarge",
+      "csp_spec_name": "gr6.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+gr6.8xlarge",
+      "csp_spec_name": "gr6.8xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 32 < required 999999",
+        "per-device GPU memory 22.4 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+gr6f.4xlarge",
+      "csp_spec_name": "gr6f.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "accelerator_memory_mib_min_per_device"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "per-device GPU memory 11.2 GiB < required 24 GiB"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p3dn.24xlarge",
+      "csp_spec_name": "p3dn.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "cost $3.9/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p4d.24xlarge",
+      "csp_spec_name": "p4d.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "cost $32.772/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p4de.24xlarge",
+      "csp_spec_name": "p4de.24xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 96 < required 999999",
+        "cost $40.968/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p5.48xlarge",
+      "csp_spec_name": "p5.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $98.384/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p5.4xlarge",
+      "csp_spec_name": "p5.4xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 16 < required 999999",
+        "cost $12.3/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p5en.48xlarge",
+      "csp_spec_name": "p5en.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $138.048/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p6-b200.48xlarge",
+      "csp_spec_name": "p6-b200.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $130/hr > cap $2.2222/hr"
+      ]
+    },
+    {
+      "spec_id": "aws+us-east-1+p6-b300.48xlarge",
+      "csp_spec_name": "p6-b300.48xlarge",
+      "failed_constraints": [
+        "cpu_cores_min",
+        "cost_per_hour_max"
+      ],
+      "reasons": [
+        "vCPU 192 < required 999999",
+        "cost $170/hr > cap $2.2222/hr"
+      ]
+    }
+  ],
+  "summary": {
+    "catalog_size": 69,
+    "candidates": 0,
+    "excluded": 69,
+    "cheapest_candidate_spec_id": null,
+    "best_efficiency_spec_id": null
+  }
+}

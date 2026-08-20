@@ -1,0 +1,60 @@
+{
+  "application_profile": {
+    "profile_id": "profile-no-candidates",
+    "app_id": "chat-service",
+    "app_version": "1.0.0",
+    "workload": {
+      "task_type": "LLM_INFERENCE",
+      "request_pattern": "ONLINE",
+      "expected_rps": 5
+    },
+    "requirements": {
+      "compute": {
+        "cpu_cores_min": 999999,
+        "memory_mib_min": 32768,
+        "storage_gib_min": 100
+      },
+      "accelerator": {
+        "required": true,
+        "type": "GPU",
+        "count_min": 1,
+        "memory_mib_min_per_device": 24576
+      },
+      "deployment": {
+        "replicas_min": 1,
+        "replicas_max": 2,
+        "isolation": "ONE_MAJOR_APP_PER_VM"
+      },
+      "slo": {
+        "latency_p95_ms_max": 2000,
+        "throughput_rps_min": 5
+      },
+      "cost": {
+        "currency": "KRW",
+        "cost_per_hour_max": 3000
+      }
+    },
+    "analysis": {
+      "confidence": 0.91,
+      "assumptions": [],
+      "missing_fields": [],
+      "warnings": []
+    }
+  },
+  "model_recommendation": {
+    "recommendation_id": "model-rec-001",
+    "selected_model": {
+      "model_id": "qwen2.5-7b-instruct",
+      "model_version": "1",
+      "source": "HUGGING_FACE"
+    },
+    "inference_configuration": {
+      "runtime_engine": "VLLM",
+      "precision": "FP16",
+      "max_batch_size": 8,
+      "max_concurrency": 20,
+      "tensor_parallel_size": 1,
+      "replicas": 1
+    }
+  }
+}

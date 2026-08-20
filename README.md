@@ -74,6 +74,27 @@ go run ./cmd/optimizer-agent \
 
 `--output decision.json`을 지정하면 stdout 대신 파일로 기록한다. 실패하면 설명 가능한 오류를 stderr로 출력하고 non-zero code를 반환한다.
 
+## A→B Demo Integration v0.1
+
+A `main@ec71f61`의 ApplicationProfile과 `/select` 응답을 기존 B Optimization Service에 연결하는 시연 전용 Adapter가 있다. A datasheet의 가짜 사용률 0은 버리고 `profiles: []`로 정적 fallback을 수행한다.
+
+고정 fixture 실행:
+
+```bash
+go run ./cmd/demo-integration \
+  --a-profile fixtures/demo/a-profile-candidates.json \
+  --a-response fixtures/demo/a-response-candidates.json \
+  --observed-at 2026-08-14T01:00:00Z
+```
+
+실제 A 서버 시작과 호출까지 포함한 재현:
+
+```bash
+./scripts/run-demo.sh
+```
+
+출력 ranking에는 `MISSING_DYNAMIC_PROFILE`, `STATIC_FALLBACK_USED`, `confidence: 0`이 명시된다. 세부 매핑, warning, 한계, production 재합의 항목은 [Demo Integration Contract v0.1](docs/demo-integration.md)에 있다.
+
 ## JSON 정책
 
 - `schemaVersion`은 `1.0`만 허용한다.
